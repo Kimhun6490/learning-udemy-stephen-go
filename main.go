@@ -1,16 +1,13 @@
 package main
 
-import "fmt"
-
 func main() {
-	cards := []string{"Ace of Spades", newCard()}
-	cards = append(cards, "Six of Hearts")
+	// cards := newDeck()
+	// cards.saveToFile("deck.txt")
 
-	for i, card := range cards {
-		fmt.Println(i, card)
-	}
-}
+	// cards := newDeckFromFile("deck.txt")
+	// cards.print()
 
-func newCard() string {
-	return "Five of Diamonds"
+	cards := newDeck()
+	cards.shuffle()
+	cards.print()
 }
