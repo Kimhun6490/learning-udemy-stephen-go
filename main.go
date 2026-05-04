@@ -1,33 +1,19 @@
 package main
 
-type triangle struct {
-	base   float64
-	height float64
-}
-type square struct {
-	side float64
-}
-
-type shape interface {
-	area() float64
-}
+import (
+	"fmt"
+	"io"
+	"os"
+)
 
 func main() {
-	t := triangle{base: 5, height: 10}
-	s := square{side: 4}
+	fmt.Println(os.Args[1])
 
-	printArea(t)
-	printArea(s)
-}
+	file, err := os.Open(os.Args[1])
+	if err != nil {
+		fmt.Println("Error opening file:", err)
+		os.Exit(1)
+	}
 
-func printArea(s shape) {
-	println("Area:", s.area())
-}
-
-func (t triangle) area() float64 {
-	return 0.5 * t.base * t.height
-}
-
-func (s square) area() float64 {
-	return s.side * s.side
+	io.Copy(os.Stdout, file)
 }
